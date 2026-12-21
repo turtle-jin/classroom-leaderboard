@@ -122,8 +122,10 @@ function applySessionState(session) {
 
   const gateScreen = document.getElementById('class-gate-screen');
   const appShell = document.getElementById('app-shell');
+  const gateFooter = document.getElementById('gate-footer');
   if (gateScreen) gateScreen.classList.toggle('hidden', isGateUnlocked);
   if (appShell) appShell.classList.toggle('hidden', !isGateUnlocked);
+  if (gateFooter) gateFooter.classList.toggle('hidden', isGateUnlocked);
 }
 
 function startRealtimeSubscription() {
@@ -153,6 +155,7 @@ async function initSupabase() {
     isGateUnlocked = true;
     document.getElementById('class-gate-screen')?.classList.add('hidden');
     document.getElementById('app-shell')?.classList.remove('hidden');
+    document.getElementById('gate-footer')?.classList.add('hidden');
     setLiveStatus('Setup Needed', 'warn');
     renderAll();
     return;
